@@ -9,7 +9,8 @@ import 'package:http/http.dart' as http;
 import 'api_exception.dart';
 
 class ApiClient {
-  ApiClient(this._client, {this.host = 'jsonplaceholder.typicode.com'});
+  ApiClient({http.Client? client, this.host = 'jsonplaceholder.typicode.com'})
+    : _client = client ?? http.Client();
 
   final http.Client _client;
   final String host;

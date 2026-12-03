@@ -3,22 +3,40 @@ import 'dart:convert';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_exception.dart';
 import 'user.dart';
+import 'users_cache.dart';
 
-class UserRepository {
-  UserRepository(this._api);
+abstract interface class UserRepository {
+  Future<List<User>> getAll();
+  Future<User> getById(int id);
+  Future<User> create(User draft);
+}
+
+class HttpUserRepository implements UserRepository {
+  HttpUserRepository(this._api, this._cache);
 
   final ApiClient _api;
+  final UsersCache _cache;
 
+  @override
   Future<List<User>> getAll() async {
-    final json = await _api.get(Uri.https(_api.host, '/users'));
-    return _parse(
-      'users',
-      () => (json as List)
-          .map((e) => User.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+    try {
+      final json = await _api.get(Uri.https(_api.host, '/users'));
+      final users = _parse(
+        'users',
+        () => (json as List)
+            .map((e) => User.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+      await _cache.save(users);
+      return users;
+    } on NoConnectionException {
+      final cached = await _cache.load();
+      if (cached == null) rethrow;
+      return cached;
+    }
   }
 
+  @override
   Future<User> getById(int id) async {
     final json = await _api.get(Uri.https(_api.host, '/users/$id'));
     return _parse(
@@ -27,6 +45,7 @@ class UserRepository {
     );
   }
 
+  @override
   Future<User> create(User draft) async {
     final json = await _api.post(
       Uri.https(_api.host, '/users'),
