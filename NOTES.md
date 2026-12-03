@@ -9,21 +9,21 @@
 
 ### User
 
-| field    | JSON type | Dart type                                | nullable? |
-|----------|-----------|------------------------------------------|-----------|
-| id       | number    | int                                      | no        |
-| name     | string    | String                                   | no        |
-| username | string    | String                                   | no        |
-| email    | string    | String                                   | no        |
-| address  | object    | Address                                  | no        |
-| phone    | string    | String                                   | no        |
-| website  | string    | String?                                  | yes       |
-| company  | object    | ({String name, String catchPhrase})      | no        |
+| field    | JSON type | Dart type                           | nullable? |
+| -------- | --------- | ----------------------------------- | --------- |
+| id       | number    | int                                 | no        |
+| name     | string    | String                              | no        |
+| username | string    | String                              | no        |
+| email    | string    | String                              | no        |
+| address  | object    | Address                             | no        |
+| phone    | string    | String                              | no        |
+| website  | string    | String?                             | yes       |
+| company  | object    | ({String name, String catchPhrase}) | no        |
 
 ### Address
 
 | field   | JSON type | Dart type | nullable? |
-|---------|-----------|-----------|-----------|
+| ------- | --------- | --------- | --------- |
 | street  | string    | String    | no        |
 | suite   | string    | String    | no        |
 | city    | string    | String    | no        |
@@ -33,14 +33,14 @@
 ### Geo
 
 | field | JSON type | Dart type | nullable? |
-|-------|-----------|-----------|-----------|
+| ----- | --------- | --------- | --------- |
 | lat   | string    | double    | no        |
 | lng   | string    | double    | no        |
 
 ### Company
 
 | field       | JSON type | Dart type | nullable? |
-|-------------|-----------|-----------|-----------|
+| ----------- | --------- | --------- | --------- |
 | name        | string    | String    | no        |
 | catchPhrase | string    | String    | no        |
 | bs          | string    | not used  | no        |
@@ -53,10 +53,10 @@
 
 ## No network
 
-| test                  | time to Offline view |
-|-----------------------|----------------------|
-| Airplane mode         |                      |
-| Wi-Fi with no internet|                      |
+| test                   | time to Offline view |
+| ---------------------- | -------------------- |
+| Airplane mode          |                      |
+| Wi-Fi with no internet |                      |
 
 ## Version `1.0.0+1`
 
@@ -67,7 +67,7 @@
 ## Upload key
 
 - Keystore: `~/upload-keystore.jks`, alias `upload`. It lives outside the project and is ignored by `.gitignore`, as is `android/key.properties`.
-- Backup: <where you copied the .jks and key.properties — not this laptop>
+- Backup: /home/daniyar-mun/keystore-flutter-uni/upload-keystore.jks
 - Release APK signer (`apksigner verify --print-certs`; `keytool -printcert -jarfile` prints "Not a signed jar file" because Flutter signs with APK Signature Scheme v2/v3, not v1):
 
 ```
@@ -89,11 +89,11 @@ Signer #1 certificate SHA-256 digest: c8252519bf8d95856f63292d11d81312d685f229c2
 
 ## Release 1.0.1+2
 
-| build                                  | size     |
-|----------------------------------------|----------|
-| `flutter build apk --debug`            | 161.3 MB |
+| build                                    | size     |
+| ---------------------------------------- | -------- |
+| `flutter build apk --debug`              | 161.3 MB |
 | `app-arm64-v8a-release.apk` (obfuscated) | 17.7 MB  |
-| `app-release.aab` (not installable)    | 51.7 MB  |
+| `app-release.aab` (not installable)      | 51.7 MB  |
 
 - The arm64 APK and its `symbols/` are archived together in `releases/1.0.1+2/`. That folder is gitignored, because symbols only match the build they came from.
 - A crash log from an obfuscated build has no file names or line numbers, only addresses and mangled names, for example:

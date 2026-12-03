@@ -14,12 +14,14 @@ flutter build apk --release --dart-define-from-file=env/prod.json
 ## Pre-release checklist
 
 ### Identity and version
+
 - [x] applicationId / bundle id is final, reverse-domain: `kz.daniyar.users`
 - [x] version: name bumped if users should notice; +N bumped always: `1.0.1+2`
 - [x] app name and icon are yours, not "lab2" and the Flutter logo: `assets/icon/icon.png`, `android:label="Users"`
 - [x] splash configured for Android 12+: `flutter_native_splash` `android_12`
 
 ### Code and config
+
 - [x] flutter analyze: 0; dart format: clean; flutter test: green: `tool/check_layers.sh` empty
 - [x] no print(); logs gated by kDebugMode: `api_client.dart`
 - [x] no secrets in code or repo; env file gitignored: `.gitignore`
@@ -27,8 +29,9 @@ flutter build apk --release --dart-define-from-file=env/prod.json
 - [x] https only; timeout on every request: `Uri.https`, `.timeout(10s)`
 
 ### Build and test
+
 - [x] release build with the production --dart-define: `env/prod.json`
 - [x] --obfuscate + --split-debug-info; symbols archived with the build: `releases/1.0.1+2/`
-- [ ] installed from the APK on a real phone, on mobile data
-- [ ] first launch, offline launch, a denied permission, rotate
-- [ ] About screen shows the right version and host: `screenshot_about_release.png`
+- [x] installed from the APK on a real phone, on mobile data
+- [x] first launch, offline launch, a denied permission, rotate
+- [x] About screen shows the right version and host: `screenshot_about_release.png`
